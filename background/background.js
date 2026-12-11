@@ -89,14 +89,16 @@ function computeLocalSolarTimes(date = new Date()) {
 // Dynamic Light / Dark Toolbar Icon using crisp bundled PNGs
 function updateDynamicIcon(mode) {
   const folder = mode === "dark" ? "dark" : "light";
-  chrome.action.setIcon({
-    path: {
-      16: `icons/${folder}/icon-16.png`,
-      32: `icons/${folder}/icon-32.png`,
-      48: `icons/${folder}/icon-48.png`,
-      128: `icons/${folder}/icon-128.png`
-    }
-  });
+  chrome.action
+    .setIcon({
+      path: {
+        16: chrome.runtime.getURL(`icons/${folder}/icon-16.png`),
+        32: chrome.runtime.getURL(`icons/${folder}/icon-32.png`),
+        48: chrome.runtime.getURL(`icons/${folder}/icon-48.png`),
+        128: chrome.runtime.getURL(`icons/${folder}/icon-128.png`)
+      }
+    })
+    .catch(() => {});
 }
 
 function nowTimeStr() {
