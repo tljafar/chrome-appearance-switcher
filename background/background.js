@@ -86,67 +86,17 @@ function computeLocalSolarTimes(date = new Date()) {
   };
 }
 
-// Dynamic Sun / Moon Toolbar Icon via OffscreenCanvas
+// Dynamic Light / Dark Toolbar Icon using crisp bundled PNGs
 function updateDynamicIcon(mode) {
-  try {
-    if (typeof OffscreenCanvas === "undefined") return;
-    const isDark = mode === "dark";
-    const accent = isDark ? state.windows.accentDark || "#6366F1" : state.windows.accentLight || "#2563EB";
-    const imageData = {};
-
-    for (const size of [16, 32]) {
-      const canvas = new OffscreenCanvas(size, size);
-      const ctx = canvas.getContext("2d");
-      const r = size * 0.24;
-
-      // Rounded gradient pill background
-      const grad = ctx.createLinearGradient(0, 0, size, size);
-      grad.addColorStop(0, accent);
-      grad.addColorStop(1, isDark ? "#312e81" : "#f59e0b");
-      ctx.fillStyle = grad;
-      ctx.beginPath();
-      ctx.moveTo(r, 0);
-      ctx.arcTo(size, 0, size, size, r);
-      ctx.arcTo(size, size, 0, size, r);
-      ctx.arcTo(0, size, 0, 0, r);
-      ctx.arcTo(0, 0, size, 0, r);
-      ctx.closePath();
-      ctx.fill();
-
-      ctx.strokeStyle = "#ffffff";
-      ctx.fillStyle = "#ffffff";
-      ctx.lineWidth = Math.max(1.2, size * 0.09);
-      ctx.lineCap = "round";
-
-      const cx = size / 2;
-      const cy = size / 2;
-      if (isDark) {
-        // Crisp crescent moon
-        ctx.beginPath();
-        ctx.arc(cx, cy, size * 0.27, 0.35 * Math.PI, 1.85 * Math.PI, false);
-        ctx.arc(cx + size * 0.12, cy - size * 0.08, size * 0.21, 1.75 * Math.PI, 0.45 * Math.PI, true);
-        ctx.closePath();
-        ctx.fill();
-      } else {
-        // Crisp sun + rays
-        ctx.beginPath();
-        ctx.arc(cx, cy, size * 0.16, 0, Math.PI * 2);
-        ctx.fill();
-        for (let i = 0; i < 8; i++) {
-          const a = (i * Math.PI) / 4;
-          ctx.beginPath();
-          ctx.moveTo(cx + Math.cos(a) * size * 0.25, cy + Math.sin(a) * size * 0.25);
-          ctx.lineTo(cx + Math.cos(a) * size * 0.35, cy + Math.sin(a) * size * 0.35);
-          ctx.stroke();
-        }
-      }
-      imageData[size] = ctx.getImageData(0, 0, size, size);
+  const folder = mode === "dark" ? "dark" : "light";
+  chrome.action.setIcon({
+    path: {
+      16: `icons/${folder}/icon-16.png`,
+      32: `icons/${folder}/icon-32.png`,
+      48: `icons/${folder}/icon-48.png`,
+      128: `icons/${folder}/icon-128.png`
     }
-
-    chrome.action.setIcon({ imageData });
-  } catch (e) {
-    // Fallback to static icons if OffscreenCanvas unavailable
-  }
+  });
 }
 
 function nowTimeStr() {
