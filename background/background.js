@@ -206,8 +206,7 @@ async function saveState() {
 
 function updateBadge(mode) {
   const isDark = mode === "dark";
-  chrome.action.setBadgeText({ text: isDark ? "DARK" : "LGT" });
-  chrome.action.setBadgeBackgroundColor({ color: isDark ? "#1e1b4b" : "#d97706" });
+  chrome.action.setBadgeText({ text: "" });
   chrome.action.setTitle({
     title: `Chrome Appearance v${state.bridge.extVersion}: ${isDark ? "Dark Mode" : "Light Mode"}`
   });
