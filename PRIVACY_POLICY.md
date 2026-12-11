@@ -23,7 +23,6 @@ The extension uses Chrome's client-side local storage API (`chrome.storage.local
 
 * **Theme & Profile State**: Saves your preferred appearance mode (`light` or `dark`), active workspace profile, and accent color presets.
 * **Schedule & Windows Preferences**: Remembers your optional Solar/Custom schedule window and Windows Taskbar / Shell sync preferences.
-* **New Tab Setting**: Remembers whether you enabled or disabled the optional Themed New Tab Page (disabled by default).
 * **Local Switch History**: Stores the last 12 local theme switch timestamps and IPC latency measurements for the Diagnostics timeline.
 
 This data remains strictly on your local machine and can be cleared at any time by uninstalling the extension or clearing extension data in `chrome://settings`.
@@ -36,11 +35,9 @@ Chrome Appearance Switcher requests only the minimum permissions necessary for i
 
 * **`nativeMessaging`**: Sends theme and registry status commands to the local companion host (`com.appearance.switcher`) running on your Windows device.
 * **`storage`**: Saves your selected theme, profiles, and schedule settings locally.
-* **`search`**: Used strictly on the optional Themed New Tab Page to execute searches through the user's default search provider via `chrome.search.query`.
 * **`sidePanel`**: Displays the docked Chrome Appearance Side Panel beside your browser tabs.
 * **`contextMenus`**: Provides right-click shortcuts to switch appearance, apply profiles, or open Diagnostics.
 * **`alarms`**: Runs a local 1-minute timer to evaluate your optional Sunrise/Sunset or Custom Window theme schedule.
-* **`tabs` (Optional)**: Only requested on demand if the user explicitly turns ON the optional Themed New Tab Page toggle in Settings. Not requested at install time.
 
 ---
 

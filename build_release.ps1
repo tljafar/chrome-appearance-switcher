@@ -61,7 +61,6 @@ Copy-Item (Join-Path $rootDir "shared") $extStagingDir -Recurse -Force
 Copy-Item (Join-Path $rootDir "popup") $extStagingDir -Recurse -Force
 Copy-Item (Join-Path $rootDir "sidepanel") $extStagingDir -Recurse -Force
 Copy-Item (Join-Path $rootDir "background") $extStagingDir -Recurse -Force
-Copy-Item (Join-Path $rootDir "newtab") $extStagingDir -Recurse -Force
 Copy-Item (Join-Path $rootDir "diagnostics") $extStagingDir -Recurse -Force
 Copy-Item (Join-Path $rootDir "wizard") $extStagingDir -Recurse -Force
 Copy-Item (Join-Path $rootDir "icons") $extStagingDir -Recurse -Force
@@ -71,7 +70,6 @@ Copy-Item (Join-Path $rootDir "shared") $webStoreStagingDir -Recurse -Force
 Copy-Item (Join-Path $rootDir "popup") $webStoreStagingDir -Recurse -Force
 Copy-Item (Join-Path $rootDir "sidepanel") $webStoreStagingDir -Recurse -Force
 Copy-Item (Join-Path $rootDir "background") $webStoreStagingDir -Recurse -Force
-Copy-Item (Join-Path $rootDir "newtab") $webStoreStagingDir -Recurse -Force
 Copy-Item (Join-Path $rootDir "diagnostics") $webStoreStagingDir -Recurse -Force
 Copy-Item (Join-Path $rootDir "wizard") $webStoreStagingDir -Recurse -Force
 Copy-Item (Join-Path $rootDir "icons") $webStoreStagingDir -Recurse -Force

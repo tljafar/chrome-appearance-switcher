@@ -51,7 +51,6 @@ const DEFAULT_STATE = {
     { id: "brave", name: "Brave Browser", key: "HKCU\\Software\\BraveSoftware\\Brave-Browser\\NativeMessagingHosts", registered: false },
     { id: "arc", name: "Arc for Windows", key: "HKCU\\Software\\Arc\\NativeMessagingHosts", registered: false }
   ],
-  newTabEnabled: false,
   wizardChecks: { deviceMode: false, nativeHost: false },
   history: []
 };
@@ -160,7 +159,7 @@ function todayStr() {
 
 async function loadState() {
   if (stateLoaded) return state;
-  const stored = await chrome.storage.local.get(["casStateV2", "mode", "syncSystemTheme", "enableNewTab"]);
+  const stored = await chrome.storage.local.get(["casStateV2", "mode", "syncSystemTheme"]);
   const manifest = chrome.runtime.getManifest();
   const saved = stored.casStateV2 || {};
 
@@ -183,7 +182,6 @@ async function loadState() {
   if (!stored.casStateV2) {
     if (stored.mode) state.theme = stored.mode;
     if (stored.syncSystemTheme !== undefined) state.windows.syncTaskbar = stored.syncSystemTheme;
-    if (stored.enableNewTab !== undefined) state.newTabEnabled = stored.enableNewTab;
   }
 
   // Refresh offline solar sunrise/sunset times for today
@@ -199,8 +197,7 @@ async function loadState() {
 async function saveState() {
   await chrome.storage.local.set({
     casStateV2: state,
-    mode: state.theme,
-    enableNewTab: state.newTabEnabled
+    mode: state.theme
   });
 }
 
@@ -418,7 +415,6 @@ async function applyProfile(profileId, trigger = "Profile") {
     state.windows.accentLight = "#2563EB";
     state.windows.brightnessLight = 80;
     state.windows.nightLightSync = false;
-    state.newTabEnabled = true;
     state.schedule.pausedUntilTomorrow = false;
     return applyTheme("light", trigger, false);
   } else if (profileId === "nightowl") {
@@ -664,7 +660,6 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
           }
         }
         if (patch.wizardChecks) state.wizardChecks = { ...state.wizardChecks, ...patch.wizardChecks };
-        if (patch.newTabEnabled !== undefined) state.newTabEnabled = !!patch.newTabEnabled;
         if (patch.theme) state.theme = patch.theme;
         if (patch.activeProfile) state.activeProfile = patch.activeProfile;
         if (state.schedule.pausedUntilTomorrow && !state.schedule.pausedDate) {
@@ -732,7 +727,6 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         if (parsed.theme) state.theme = parsed.theme;
         if (parsed.windows) state.windows = { ...state.windows, ...parsed.windows };
         if (parsed.schedule) state.schedule = { ...state.schedule, ...parsed.schedule };
-        if (parsed.newTabEnabled !== undefined) state.newTabEnabled = !!parsed.newTabEnabled;
         await saveState();
         await applyTheme(state.theme, "Config Import", false);
         sendResponse({ ok: true, state });
@@ -772,41 +766,9 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         break;
       }
 
-      case "EXECUTE_SEARCH": {
-        if (chrome.search && chrome.search.query) {
-          chrome.search.query({ text: message.query, disposition: "CURRENT_TAB" });
-          sendResponse({ ok: true });
-        } else {
-          sendResponse({ ok: false });
-        }
-        break;
-      }
-
       default:
         sendResponse({ ok: false, error: `Unknown action: ${message.action}` });
     }
   })();
   return true;
-});
-
-// Conditional Themed New Tab Page interceptor
-chrome.tabs.onCreated.addListener(async (tab) => {
-  try {
-    const data = await chrome.storage.local.get(["enableNewTab"]);
-    if (!data.enableNewTab) return;
-    const targetUrl = tab.pendingUrl || tab.url;
-    if (targetUrl === "chrome://newtab/" || targetUrl === "chrome://newtab") {
-      chrome.tabs.update(tab.id, { url: chrome.runtime.getURL("newtab/newtab.html") });
-    }
-  } catch (e) {}
-});
-
-chrome.tabs.onUpdated.addListener(async (tabId, changeInfo) => {
-  try {
-    const data = await chrome.storage.local.get(["enableNewTab"]);
-    if (!data.enableNewTab) return;
-    if (changeInfo.url === "chrome://newtab/" || changeInfo.url === "chrome://newtab") {
-      chrome.tabs.update(tabId, { url: chrome.runtime.getURL("newtab/newtab.html") });
-    }
-  } catch (e) {}
 });

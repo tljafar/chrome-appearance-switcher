@@ -12,7 +12,7 @@
   <img src="assets/banner.png" alt="Chrome Appearance Switcher v2.0" width="100%">
 </p>
 
-> Switch the **actual Google Chrome browser UI** (window frame, tabs, toolbar, omnibox, and new tab) between **Light** and **Dark** mode via a 5-surface extension suite: **5-Tab Popup**, **Chrome Side Panel**, **Omnibox (`theme ...`)**, **Context Menus**, **Upgraded New Tab**, **Pro Diagnostics**, and **3-Step Setup Wizard**.
+> Switch the **actual Google Chrome browser UI** (window frame, tabs, toolbar, and omnibox) between **Light** and **Dark** mode via a 4-surface extension suite: **5-Tab Popup**, **Chrome Side Panel**, **Omnibox (`theme ...`)**, **Context Menus**, **Pro Diagnostics**, and **3-Step Setup Wizard**.
 
 <p align="center">
   <a href="https://www.producthunt.com/products/chrome-appearance-switcher?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-chrome-appearance-switcher" target="_blank" rel="noopener noreferrer">
@@ -33,10 +33,9 @@ In Google Chrome (Manifest V3), extensions operate inside an isolated JavaScript
 When Chrome's appearance setting is set to **"Device"** (Chrome's default), Chrome synchronizes its browser frame with Windows' application theme.
 
 **Chrome Appearance Switcher v2.0 bridges this seamlessly:**
-1. **5-Surface Manifest V3 Extension**:
+1. **4-Surface Manifest V3 Extension**:
    - **5-Tab Popup (392px)**: `Control`, `Profiles`, `Schedule`, `Windows`, and `Settings`.
    - **Chrome Side Panel**: Docked appearance controller with live switch feed, workspace profiles, and brightness/night-light controls.
-   - **Upgraded Themed New Tab Page**: Adaptive radial-gradient canvas, live clock, Chrome Search API bar, quick-launch tiles, and floating theme/profile pill.
    - **Pro System Diagnostics**: 6-subsystem health verification, Cross-Browser Registry Support (Chrome, Edge, Brave, Arc), live telemetry, switch history timeline, and JSON config export/import.
    - **3-Step Setup Wizard**: Zero-friction onboarding with auto-download 1-click native installer and live handshake polling.
 2. **Persistent Native Messaging Port (`connectNative`)**: Low-latency (<25ms) persistent stdio IPC bridge with automatic fallback to `sendNativeMessage`.
@@ -102,7 +101,6 @@ chrome-appearance-switcher/
 │   └── host-payload.js        # Base64-encoded v2.0.0 host.ps1 payload for 1-click setup
 ├── popup/                     # 392px 5-Tab Extension Popup (Control, Profiles, Schedule, Windows, Settings)
 ├── sidepanel/                 # Docked Chrome Side Panel with live switch feed
-├── newtab/                    # Optional Upgraded Themed New Tab Page
 ├── diagnostics/               # Pro System Diagnostics Dashboard (6 checks, cross-browser registry, JSON sync)
 ├── wizard/                    # 3-Step Zero-Friction Onboarding Wizard with auto-polling
 ├── background/
@@ -124,7 +122,7 @@ chrome-appearance-switcher/
 
 - **100% Local Execution**: All operations run strictly on your machine.
 - **Zero Telemetry / Analytics**: No external servers, tracking, or network requests.
-- **Minimal Permissions**: `nativeMessaging`, `storage`, `search`, `sidePanel`, `contextMenus`, `alarms`, and optional `tabs` (requested only if you enable the Themed New Tab Page).
+- **Minimal Permissions**: `nativeMessaging`, `storage`, `sidePanel`, `contextMenus`, and `alarms`. Zero host permissions or web scraping.
 
 ---
 

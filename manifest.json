@@ -7,13 +7,9 @@
   "permissions": [
     "nativeMessaging",
     "storage",
-    "search",
     "sidePanel",
     "contextMenus",
     "alarms"
-  ],
-  "optional_permissions": [
-    "tabs"
   ],
   "omnibox": {
     "keyword": "theme"

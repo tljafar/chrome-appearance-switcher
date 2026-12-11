@@ -46,7 +46,6 @@
       { id: "brave", name: "Brave Browser", key: "HKCU\\Software\\BraveSoftware\\Brave-Browser\\NativeMessagingHosts", registered: false },
       { id: "arc", name: "Arc for Windows", key: "HKCU\\Software\\Arc\\NativeMessagingHosts", registered: false }
     ],
-    newTabEnabled: false,
     wizardChecks: { deviceMode: false, nativeHost: false },
     history: []
   };
@@ -56,7 +55,7 @@
       id: "daylight",
       title: "Daylight / Focus",
       short: "Daylight",
-      desc: "Light Mode • Blue Accent • 80% Brightness • New Tab On",
+      desc: "Light Mode • Blue Accent • 80% Brightness • Solar Ready",
       iconKey: "sun"
     },
     {
@@ -84,15 +83,6 @@
 
   const LIGHT_SWATCHES = ["#2563EB", "#0F766E", "#D97706", "#E11D48"];
   const DARK_SWATCHES = ["#6366F1", "#8B5CF6", "#06B6D4", "#10B981"];
-
-  const NTP_TILES = [
-    { name: "GitHub", url: "https://github.com", color: "#334155" },
-    { name: "Chrome Docs", url: "https://developer.chrome.com/docs/extensions", color: "#2563EB" },
-    { name: "Localhost", url: "http://localhost:3000", color: "#10b981" },
-    { name: "Figma", url: "https://www.figma.com", color: "#8b5cf6" },
-    { name: "Gmail", url: "https://mail.google.com", color: "#ef4444" },
-    { name: "YouTube", url: "https://www.youtube.com", color: "#dc2626" }
-  ];
 
   function hexToRgba(hex, alpha) {
     const clean = (hex || "#2563EB").replace("#", "");
@@ -329,7 +319,6 @@ pause
     PROFILE_NAMES,
     LIGHT_SWATCHES,
     DARK_SWATCHES,
-    NTP_TILES,
     mergeState,
     syncThemeTokens,
     sendMessage,

@@ -8,7 +8,7 @@ This guide walks you through publishing **Chrome Appearance Switcher v2.0.0** on
 
 | Component | Where It Is Hosted | What It Contains |
 | :--- | :--- | :--- |
-| **Chrome Extension** | **Chrome Web Store** | Manifest V3 (`2.0.0`), `shared/`, `popup/`, `sidepanel/`, `newtab/`, `diagnostics/`, `wizard/`, `background/`, `icons/`. |
+| **Chrome Extension** | **Chrome Web Store** | Manifest V3 (`2.0.0`), `shared/`, `popup/`, `sidepanel/`, `diagnostics/`, `wizard/`, `background/`, `icons/`. |
 | **Native Companion** | **GitHub Releases / Embedded 1-Click Setup** | Windows installer (`install_host.bat`), PowerShell bridge (`host.ps1` v2.0.0), uninstaller (`uninstall_host.bat`). |
 
 ---
@@ -40,7 +40,6 @@ Double-click **`build_release.bat`** (or run `.\build_release.ps1`). It produces
   - Chrome Side Panel Mode: Keep appearance controls and a live switch feed docked beside your tabs.
   - Omnibox Commands: Type "theme dark", "theme light", "theme auto", "theme night", or "theme diag" right in Chrome's address bar.
   - Right-Click Context Menus & Global Shortcut (Alt+Shift+D).
-  - Upgraded Themed New Tab Page (optional, disabled by default) with live clock, Chrome Search API bar, and quick-switch pill.
   - Pro System Diagnostics with persistent Native IPC (<25ms), cross-browser registry support (Chrome, Edge, Brave, Arc), and JSON config import/export.
   - 3-Step Zero-Friction Setup Wizard with 1-click native host setup.
 
@@ -51,11 +50,9 @@ Double-click **`build_release.bat`** (or run `.\build_release.ps1`). It produces
 ### 3. Privacy Practices Tab (Permission Justifications)
 * **`nativeMessaging`**: *"Communicates with the local Windows companion host (`com.appearance.switcher`) over stdio to synchronize the Windows application theme (`AppsUseLightTheme`), enabling Chrome's native window frame, tabs, and toolbar to switch instantly."*
 * **`storage`**: *"Saves user appearance preferences, workspace profiles, schedule configuration, and switch history locally on the device."*
-* **`search`**: *"Executes searches from the optional Themed New Tab Page through the user's chosen default search provider via `chrome.search.query`."*
 * **`sidePanel`**: *"Provides a docked Appearance Side Panel so users can switch themes and profiles without closing the panel."*
 * **`contextMenus`**: *"Adds right-click context menu shortcuts to toggle Chrome appearance, apply the Night Owl profile, or open the Side Panel and Diagnostics."*
 * **`alarms`**: *"Evaluates optional user-configured Sunrise/Sunset or Custom Window theme schedules in the background."*
-* **`tabs` (Optional)**: *"Requested only if the user explicitly enables the optional Themed New Tab Page toggle in Settings."*
 * **Single Purpose Description**: *"Provides an appearance controller to switch Chrome's native browser UI (tabs, toolbar, omnibox, and frame) between Light and Dark themes with matching workspace presets, scheduling, and diagnostics."*
 
 ---

@@ -234,16 +234,6 @@
         <div class="card" style="overflow:hidden;">
           <div class="list-row">
             <div>
-              <div style="font-size:12.5px;font-weight:600;">Themed New Tab Page</div>
-              <div style="font-size:10.5px;color:var(--text-3);">Adaptive minimalist dashboard</div>
-            </div>
-            <div class="flex items-center gap-2">
-              <button class="btn btn-accent-soft" style="padding:4px 8px;font-size:11px;" data-action="goto-newtab">Preview ${ICONS.external}</button>
-              <button class="switch" role="switch" aria-checked="${state.newTabEnabled}" data-action="toggle-ntp"></button>
-            </div>
-          </div>
-          <div class="list-row">
-            <div>
               <div style="font-size:12.5px;font-weight:600;">Chrome Appearance Settings</div>
               <div style="font-size:10.5px;color:var(--text-3);">Verify Mode is set to 'Device'</div>
             </div>
@@ -407,25 +397,8 @@
       const idx = Number(el.dataset.idx);
       const triggers = state.windows.appTriggers.map((a, i) => (i === idx ? { ...a, enabled: !a.enabled } : a));
       await patchState({ windows: { appTriggers: triggers } });
-    } else if (act === "toggle-ntp") {
-      const next = !state.newTabEnabled;
-      if (next && chrome.permissions) {
-        chrome.permissions.request({ permissions: ["tabs"] }, async (granted) => {
-          if (granted) {
-            await patchState({ newTabEnabled: true });
-            CAS.showToast("Themed New Tab enabled", "success");
-          } else {
-            CAS.showToast("Tabs permission required for New Tab", "amber");
-          }
-        });
-      } else {
-        await patchState({ newTabEnabled: false });
-        CAS.showToast("Themed New Tab disabled", "accent");
-      }
     } else if (act === "goto-diag") {
       CAS.sendMessage({ action: "OPEN_PAGE", path: "diagnostics/diagnostics.html" });
-    } else if (act === "goto-newtab") {
-      CAS.sendMessage({ action: "OPEN_PAGE", path: "newtab/newtab.html" });
     } else if (act === "goto-wizard") {
       CAS.sendMessage({ action: "OPEN_PAGE", path: "wizard/wizard.html" });
     } else if (act === "auto-install-bridge") {
