@@ -1,6 +1,6 @@
-# Chrome Web Store & Native Companion Deployment Guide
+# Chrome Web Store & Native Companion Deployment Guide (v2.0)
 
-This guide walks you through publishing the **Chrome Appearance Switcher** on the **Chrome Web Store** and hosting the **Native Companion Installer**.
+This guide walks you through publishing **Chrome Appearance Switcher v2.0.0** on the **Chrome Web Store** and hosting the **Native Companion Installer**.
 
 ---
 
@@ -8,101 +8,60 @@ This guide walks you through publishing the **Chrome Appearance Switcher** on th
 
 | Component | Where It Is Hosted | What It Contains |
 | :--- | :--- | :--- |
-| **Chrome Extension** | **Chrome Web Store** | Manifest, popup, background service worker, newtab override, content script, icons. |
-| **Native Companion** | **GitHub Releases / Your Server** | 1-click Windows installer (`install_host.bat`), PowerShell bridge (`host.ps1`), uninstaller. |
+| **Chrome Extension** | **Chrome Web Store** | Manifest V3 (`2.0.0`), `shared/`, `popup/`, `sidepanel/`, `newtab/`, `diagnostics/`, `wizard/`, `background/`, `icons/`. |
+| **Native Companion** | **GitHub Releases / Embedded 1-Click Setup** | Windows installer (`install_host.bat`), PowerShell bridge (`host.ps1` v2.0.0), uninstaller (`uninstall_host.bat`). |
 
 ---
 
 ## 📦 Step 1: Generate Release Packages
 
-Double-click **`build_release.bat`**. It produces:
-1. **`release/chrome-web-store-v1.0.0.zip`** → Upload to Chrome Web Store Developer Console.
-2. **`release/native-companion-installer-v1.0.0.zip`** → Upload to GitHub Releases or your web host.
+Double-click **`build_release.bat`** (or run `.\build_release.ps1`). It produces:
+1. **`release/chrome-web-store-v2.0.0.zip`** → Upload to Chrome Web Store Developer Console (automatically strips `"key"` from `manifest.json`).
+2. **`release/native-companion-installer-v2.0.0.zip`** → Upload to GitHub Releases.
+3. **`Chrome-Appearance-Switcher-v2.0.0.zip`** → All-in-one unpacked delivery bundle.
 
 ---
 
 ## 🚀 Step 2: Publish to Chrome Web Store
 
-### 1. Access Developer Dashboard
-* Go to the [Chrome Developer Dashboard](https://chrome.google.com/webstore/devconsole).
-* Log in with your Google account. (If you don't have a developer account yet, pay the one-time $5 Google registration fee).
+### 1. Upload the Extension Package
+* Open the [Chrome Developer Dashboard](https://chrome.google.com/webstore/devconsole).
+* Select your **Chrome Appearance Switcher** item and upload **`release/chrome-web-store-v2.0.0.zip`**.
 
-### 2. Upload the Extension Package
-* Click **"New item"** (top right).
-* Drag and drop **`release/chrome-web-store-v1.0.0.zip`**.
-
-### 3. Complete Store Listing
+### 2. Store Listing Copy
 * **Name**: Chrome Appearance Switcher
-* **Summary**: Instantly toggle Chrome's actual browser UI (tabs, toolbar, omnibox & new tab) between Light and Dark mode.
+* **Summary**: Switch Chrome's actual browser UI (tabs, toolbar, omnibox & frame) between Light and Dark mode with Profiles, Side Panel, Omnibox & Solar Scheduling.
 * **Description**:
   ```text
-  Switch the actual Google Chrome browser UI (tabs, toolbar, omnibox, and frame) between Light and Dark mode directly from a popup or with a global keyboard shortcut (Alt+Shift+D).
+  Switch the actual Google Chrome browser UI (tabs, toolbar, omnibox, and window frame) between Light and Dark mode in milliseconds.
 
-  ✨ Features:
-  - Toggles the actual Chrome browser frame, tabs, toolbar, and omnibox.
-  - Global Keyboard Shortcut: Alt + Shift + D.
-  - Option to independently synchronize Windows Taskbar and Start Menu.
-  - Themed New Tab page with clock, Google search bar, and live theme sync.
-  - Optional webpage dark mode injection.
+  ✨ New in v2.0:
+  - 5-Tab Control Center: Control, Workspace Profiles, Solar/Custom Schedule, Windows Shell, and Settings.
+  - Chrome Side Panel Mode: Keep appearance controls and a live switch feed docked beside your tabs.
+  - Omnibox Commands: Type "theme dark", "theme light", "theme auto", "theme night", or "theme diag" right in Chrome's address bar.
+  - Right-Click Context Menus & Global Shortcut (Alt+Shift+D).
+  - Upgraded Themed New Tab Page (optional, disabled by default) with live clock, Chrome Search API bar, and quick-switch pill.
+  - Pro System Diagnostics with persistent Native IPC (<25ms), cross-browser registry support (Chrome, Edge, Brave, Arc), and JSON config import/export.
+  - 3-Step Zero-Friction Setup Wizard with 1-click native host setup.
 
   ⚠️ Note for Windows Users:
-  Chrome extensions run in a sandboxed browser environment. To alter the actual OS-drawn browser frame, a lightweight companion script is required. The extension popup includes a 1-click setup guide.
+  Chrome extensions run in a sandboxed environment. To alter the OS-drawn browser frame, a lightweight local companion bridge is required. The Setup Wizard guides you through 1-click installation in seconds.
   ```
-* **Category**: Productivity / Accessibility
-* **Icons & Screenshots**:
-  * Upload a 1280x800 or 640x400 screenshot of the popup and new-tab page.
 
-### 4. Privacy Practices Tab (Crucial for Quick Approval)
-Google reviewers ask why each permission is required:
-* **`nativeMessaging`**:
-  * *Justification*: *"Required to communicate with the local native host to synchronize the Windows application theme, allowing Chrome's native window frame, tab strip, and toolbar to reflect user theme selections."*
-* **`storage`**:
-  * *Justification*: *"Required to save user theme preferences (Light/Dark mode and Windows shell sync preferences)."*
-* **`tabs`**:
-  * *Justification*: *"Used to open shortcut links to Chrome Appearance settings (chrome://settings/appearance) and extension shortcuts from the popup."*
-* **Single Purpose Description**:
-  * *"Provides an appearance toggle to switch Chrome's browser UI (tabs, toolbar, omnibox, and frame) between Light and Dark themes."*
-
----
-
-## 🌐 Step 3: Host the Native Companion Installer
-
-Because Google Chrome Web Store does not host Windows batch/executable files, host the companion archive:
-
-### Option A: GitHub Releases (Recommended - 100% Free & Fast)
-1. Create a GitHub repository (e.g., `https://github.com/tljafar/chrome-appearance-switcher`).
-2. Go to **Releases** → **Draft a new release** (tag: `v1.0.0`).
-3. Drag and drop **`release/native-companion-installer-v1.0.0.zip`**.
-4. Publish release. You will get a permanent download URL:
-   ```text
-   https://github.com/tljafar/chrome-appearance-switcher/releases/latest/download/native-companion-installer-v1.0.0.zip
-   ```
-5. Update the URL in `popup/popup.js` (`btnDownloadHost` handler).
-
-### Option B: Self-Host on Your Website / Web Server
-Upload `native-companion-installer-v1.0.0.zip` to your public website:
-```text
-https://yourdomain.com/downloads/native-companion-installer.zip
-```
-
----
+### 3. Privacy Practices Tab (Permission Justifications)
+* **`nativeMessaging`**: *"Communicates with the local Windows companion host (`com.appearance.switcher`) over stdio to synchronize the Windows application theme (`AppsUseLightTheme`), enabling Chrome's native window frame, tabs, and toolbar to switch instantly."*
+* **`storage`**: *"Saves user appearance preferences, workspace profiles, schedule configuration, and switch history locally on the device."*
+* **`search`**: *"Executes searches from the optional Themed New Tab Page through the user's chosen default search provider via `chrome.search.query`."*
+* **`sidePanel`**: *"Provides a docked Appearance Side Panel so users can switch themes and profiles without closing the panel."*
+* **`contextMenus`**: *"Adds right-click context menu shortcuts to toggle Chrome appearance, apply the Night Owl profile, or open the Side Panel and Diagnostics."*
+* **`alarms`**: *"Evaluates optional user-configured Sunrise/Sunset or Custom Window theme schedules in the background."*
+* **`tabs` (Optional)**: *"Requested only if the user explicitly enables the optional Themed New Tab Page toggle in Settings."*
+* **Single Purpose Description**: *"Provides an appearance controller to switch Chrome's native browser UI (tabs, toolbar, omnibox, and frame) between Light and Dark themes with matching workspace presets, scheduling, and diagnostics."*
 
 ---
 
 ## 🔗 Live Chrome Web Store Release
 
-The extension is officially published on the Google Chrome Web Store!
-
 * **Web Store Listing**: [Chrome Appearance Switcher on Chrome Web Store](https://chromewebstore.google.com/detail/chrome-appearance-switche/giipkopljmnjmlkecknneemdkobcapnk)
 * **Official Extension ID**: `giipkopljmnjmlkecknneemdkobcapnk`
-
-`host/com.appearance.switcher.json` and `host/install_host.bat` are already preconfigured with:
-```json
-"allowed_origins": [
-  "chrome-extension://pmemlchnjmekopkkmjbbhfcfbmpbkclo/",
-  "chrome-extension://giipkopljmnjmlkecknneemdkobcapnk/"
-]
-```
-
-Anyone installing the extension directly from the Chrome Web Store and running the 1-click installer or manual `install_host.bat` connects out-of-the-box with zero configuration required!
-
+* **Local Unpacked ID**: `pmemlchnjmekopkkmjbbhfcfbmpbkclo`

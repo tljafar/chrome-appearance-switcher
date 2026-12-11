@@ -1,0 +1,14 @@
+/* Chrome Side Panel Docked Layout */
+html, body {
+  min-height: 100vh;
+  background: var(--surface-1);
+}
+
+.docked-panel {
+  min-height: 100vh;
+  background: var(--surface-1);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}

@@ -1,6 +1,6 @@
 {
   "name": "com.appearance.switcher",
-  "description": "Chrome Appearance Switcher Native Host",
+  "description": "Chrome Appearance Controller v2.0 Native Host",
   "path": "host_launcher.bat",
   "type": "stdio",
   "allowed_origins": [

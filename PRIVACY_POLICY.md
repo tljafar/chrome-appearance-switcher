@@ -1,6 +1,6 @@
 # Privacy Policy for Chrome Appearance Switcher
 
-**Last updated:** October 3, 2026
+**Last updated:** December 11, 2026
 
 Chrome Appearance Switcher ("we", "our", or "the extension") is committed to protecting your privacy. This Privacy Policy explains our practices regarding user data and information handling.
 
@@ -21,8 +21,10 @@ Chrome Appearance Switcher **does not collect, transmit, store, track, sell, or 
 
 The extension uses Chrome's client-side local storage API (`chrome.storage.local`) solely for persisting your interface preferences on your device:
 
-* **Theme State**: Saves your preferred appearance mode (`light` or `dark`).
-* **Taskbar Sync Setting**: Remembers whether you enabled or disabled synchronization with the Windows Taskbar / Start Menu.
+* **Theme & Profile State**: Saves your preferred appearance mode (`light` or `dark`), active workspace profile, and accent color presets.
+* **Schedule & Windows Preferences**: Remembers your optional Solar/Custom schedule window and Windows Taskbar / Shell sync preferences.
+* **New Tab Setting**: Remembers whether you enabled or disabled the optional Themed New Tab Page (disabled by default).
+* **Local Switch History**: Stores the last 12 local theme switch timestamps and IPC latency measurements for the Diagnostics timeline.
 
 This data remains strictly on your local machine and can be cleared at any time by uninstalling the extension or clearing extension data in `chrome://settings`.
 
@@ -32,9 +34,13 @@ This data remains strictly on your local machine and can be cleared at any time 
 
 Chrome Appearance Switcher requests only the minimum permissions necessary for its single purpose:
 
-* **`nativeMessaging`**: Used solely to send theme change commands to the local companion host script running on your Windows device (`com.appearance.switcher`) to toggle the OS application theme.
-* **`storage`**: Used to save your selected theme preference locally.
-* **`tabs`**: Used only to open internal shortcut links (such as `chrome://settings/appearance` and `chrome://extensions/shortcuts`) when clicked from the extension popup.
+* **`nativeMessaging`**: Sends theme and registry status commands to the local companion host (`com.appearance.switcher`) running on your Windows device.
+* **`storage`**: Saves your selected theme, profiles, and schedule settings locally.
+* **`search`**: Used strictly on the optional Themed New Tab Page to execute searches through the user's default search provider via `chrome.search.query`.
+* **`sidePanel`**: Displays the docked Chrome Appearance Side Panel beside your browser tabs.
+* **`contextMenus`**: Provides right-click shortcuts to switch appearance, apply profiles, or open Diagnostics.
+* **`alarms`**: Runs a local 1-minute timer to evaluate your optional Sunrise/Sunset or Custom Window theme schedule.
+* **`tabs` (Optional)**: Only requested on demand if the user explicitly turns ON the optional Themed New Tab Page toggle in Settings. Not requested at install time.
 
 ---
 

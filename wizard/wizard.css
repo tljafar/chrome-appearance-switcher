@@ -1,0 +1,14 @@
+/* 3-Step Zero-Friction Onboarding Wizard */
+.wizard-stage {
+  min-height: 100vh;
+  padding: 40px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wizard-card {
+  width: 100%;
+  max-width: 640px;
+  padding: 24px;
+}

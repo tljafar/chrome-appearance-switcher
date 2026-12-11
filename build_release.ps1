@@ -1,4 +1,4 @@
-# Chrome Appearance Switcher - Multi-Target Release Packager
+﻿# Chrome Appearance Switcher - Multi-Target Release Packager
 # Packages:
 # 1. Chrome Web Store upload package (.zip)
 # 2. Native Companion standalone installer (.zip)
@@ -57,17 +57,23 @@ Write-Host "[3/5] Packaging extension components..." -ForegroundColor Yellow
 
 # 3a. For local unpacked testing / client delivery (includes "key" for fixed ID)
 Copy-Item (Join-Path $rootDir "manifest.json") $extStagingDir -Force
+Copy-Item (Join-Path $rootDir "shared") $extStagingDir -Recurse -Force
 Copy-Item (Join-Path $rootDir "popup") $extStagingDir -Recurse -Force
+Copy-Item (Join-Path $rootDir "sidepanel") $extStagingDir -Recurse -Force
 Copy-Item (Join-Path $rootDir "background") $extStagingDir -Recurse -Force
 Copy-Item (Join-Path $rootDir "newtab") $extStagingDir -Recurse -Force
 Copy-Item (Join-Path $rootDir "diagnostics") $extStagingDir -Recurse -Force
+Copy-Item (Join-Path $rootDir "wizard") $extStagingDir -Recurse -Force
 Copy-Item (Join-Path $rootDir "icons") $extStagingDir -Recurse -Force
 
 # 3b. For Chrome Web Store (Google STRICTLY forbids the "key" property in uploaded zips)
+Copy-Item (Join-Path $rootDir "shared") $webStoreStagingDir -Recurse -Force
 Copy-Item (Join-Path $rootDir "popup") $webStoreStagingDir -Recurse -Force
+Copy-Item (Join-Path $rootDir "sidepanel") $webStoreStagingDir -Recurse -Force
 Copy-Item (Join-Path $rootDir "background") $webStoreStagingDir -Recurse -Force
 Copy-Item (Join-Path $rootDir "newtab") $webStoreStagingDir -Recurse -Force
 Copy-Item (Join-Path $rootDir "diagnostics") $webStoreStagingDir -Recurse -Force
+Copy-Item (Join-Path $rootDir "wizard") $webStoreStagingDir -Recurse -Force
 Copy-Item (Join-Path $rootDir "icons") $webStoreStagingDir -Recurse -Force
 
 # Read original pretty-formatted manifest and strip the "key" property line cleanly
@@ -91,49 +97,42 @@ if (Test-Path (Join-Path $rootDir "host\README.md")) {
 
 # Create Client Quick-Start Guide inside the package
 $clientGuideContent = @"
-# Chrome Appearance Switcher - Client Delivery Package
+# Chrome Appearance Switcher v$version - Client Delivery Package
 
-Thank you for your order! This package contains everything needed to install and run the **Chrome Appearance Switcher**.
+Thank you for your order! This package contains everything needed to install and run **Chrome Appearance Switcher v$version**.
 
 ---
 
 ## 📦 Package Contents
 
-- **`Native-Host-Installer/`**: Contains the 1-click Windows registration script for the native theme bridge.
-- **`Chrome-Extension/`**: The clean Google Chrome extension folder ready to load in developer mode.
+- **`Native-Host-Installer/`**: 1-click Windows registration script for the v$version persistent native theme bridge (Chrome + Edge).
+- **`Chrome-Extension/`**: Clean Google Chrome Manifest V3 extension folder ready to load in developer mode.
 
 ---
 
 ## 🚀 Quick 60-Second Setup Guide
 
 ### Step 1: Run the Native Host Installer (One-time setup)
-1. Open the folder: **`Native-Host-Installer`**
-2. Double-click **`install_host.bat`**.
-3. A command prompt will confirm the registry key is created. Press any key to finish.
-*(To uninstall in the future, simply run `uninstall_host.bat`)*
+1. Open **`Native-Host-Installer`** and double-click **`install_host.bat`**.
+2. A command prompt confirms the registry keys are created. Press any key to finish.
+*(To uninstall later, run `uninstall_host.bat`.)*
 
 ### Step 2: Load the Extension into Google Chrome
-1. Open Google Chrome.
-2. Navigate to:
-   ````
-   chrome://extensions
-   ````
-3. Toggle ON **Developer mode** in the top-right corner.
-4. Click the **Load unpacked** button in the top-left corner.
-5. Select the **`Chrome-Extension`** folder from this package.
-6. Click the puzzle icon in Chrome's top toolbar and **Pin** the **Chrome Appearance Switcher** icon.
+1. Open `chrome://extensions` and toggle ON **Developer mode** (top-right).
+2. Click **Load unpacked** and select the **`Chrome-Extension`** folder.
+3. Pin **Chrome Appearance Switcher** from Chrome's Extensions toolbar menu.
 
 ### Step 3: Verify Chrome Appearance Mode
-1. In Chrome, visit: `chrome://settings/appearance` (or click "Open" inside the extension popup).
-2. Ensure **Mode** is set to **Device** (default).
+1. Visit `chrome://settings/appearance` and confirm **Mode** is set to **Device**.
 
 ---
 
-## 🎯 How to Use
-
-- **Option 1 (Extension Popup)**: Click the toolbar icon to view status, toggle Light/Dark, preview the live mockup, or customize options.
-- **Option 2 (Global Keyboard Shortcut)**: Press **`Alt + Shift + D`** anywhere in Chrome to instantly switch the browser tabs, toolbar, omnibox, and frame!
-- **Option 3 (System Diagnostics)**: Click **Diagnostics** in the extension popup (or right click the extension icon -> **Options**) to verify all 6 subsystems (Chrome, Extension, Native Host, Native Messaging, Windows Theme API, Device Mode) with 1-click remediation.
+## 🎯 v2.0 Features
+- **5-Tab Popup**: Control, Workspace Profiles, Solar/Custom Schedule, Windows Shell (Taskbar, Accent, Brightness, Wallpapers), and Settings.
+- **Chrome Side Panel**: Docked appearance panel with live switch feed.
+- **Omnibox Commands**: Type `theme dark`, `theme light`, `theme auto`, `theme focus`, `theme night`, `theme present`, or `theme diag` in Chrome's address bar.
+- **Global Shortcut**: Press **`Alt + Shift + D`** anywhere in Chrome.
+- **Right-Click Context Menu & Pro Diagnostics**: Verify all 6 subsystems, Cross-Browser Registry (Chrome, Edge, Brave, Arc), and export/import JSON config.
 "@
 
 $clientGuidePath = Join-Path $stagingDir "CLIENT_INSTALLATION_GUIDE.md"
@@ -141,17 +140,16 @@ Set-Content -Path $clientGuidePath -Value $clientGuideContent -Encoding UTF8
 
 # Companion-specific README
 $companionReadme = @"
-# Chrome Appearance Switcher - Native Companion Host (Windows)
+# Chrome Appearance Controller v$version - Native Companion Host (Windows)
 
-This is the lightweight Windows companion required to allow the Chrome extension to switch Chrome's native window frame, tabs, toolbar, and omnibox.
+Lightweight Windows persistent stdio companion allowing Chrome Appearance Switcher to switch Chrome's native window frame, tabs, toolbar, omnibox, Windows accent, brightness, and wallpapers.
 
 INSTALLATION:
 1. Double-click 'install_host.bat'.
-2. If you installed the extension from the Chrome Web Store, optionally enter your extension ID when prompted.
-3. Open Chrome and click 'Test' in the extension popup.
+2. Open Chrome and click 'Ping' or 'Diagnostics' in the extension popup.
 
 UNINSTALL:
-To remove the registry entry at any time, double-click 'uninstall_host.bat'.
+Double-click 'uninstall_host.bat' to remove all HKCU registry entries and local files.
 "@
 Set-Content -Path (Join-Path $hostStagingDir "README.txt") -Value $companionReadme -Encoding UTF8
 
