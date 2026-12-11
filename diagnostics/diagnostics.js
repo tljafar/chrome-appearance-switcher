@@ -115,7 +115,7 @@
       <!-- Header -->
       <div class="flex items-center justify-between gap-3" style="flex-wrap:wrap;">
         <div class="flex items-center gap-3">
-          <div class="brand-icon" style="width:44px;height:44px;border-radius:13px;">${ICONS.activity}</div>
+          ${UI.renderBrandIcon(isDark, 44, 13, true)}
           <div>
             <div class="flex items-center gap-2" style="flex-wrap:wrap;">
               <h1 style="font-size:20px;font-weight:700;">System Diagnostics</h1>

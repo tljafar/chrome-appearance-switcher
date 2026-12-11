@@ -14,7 +14,7 @@
     root.innerHTML = `
       <div class="flex items-center justify-between" style="padding-bottom:10px;border-bottom:1px solid var(--border-1);">
         <div class="flex items-center gap-2">
-          <div class="brand-icon" style="width:28px;height:28px;border-radius:8px;">${isDark ? ICONS.moon : ICONS.sun}</div>
+          ${UI.renderBrandIcon(isDark, 28, 8)}
           <div>
             <div style="font-size:13.5px;font-weight:700;">Appearance Panel</div>
             <div style="font-size:10px;color:var(--text-4);">v${state.bridge.extVersion}</div>

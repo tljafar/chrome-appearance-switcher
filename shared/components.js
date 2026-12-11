@@ -78,7 +78,17 @@
     `;
   }
 
+  function renderBrandIcon(isDark, size = 38, radius = 11, useBrand = false) {
+    const folder = useBrand ? "brand" : isDark ? "dark" : "light";
+    const src =
+      typeof chrome !== "undefined" && chrome.runtime && chrome.runtime.getURL
+        ? chrome.runtime.getURL(`icons/${folder}/icon-128.png`)
+        : `../icons/${folder}/icon-128.png`;
+    return `<img src="${src}" alt="Chrome Appearance" width="${size}" height="${size}" style="width:${size}px;height:${size}px;border-radius:${radius}px;object-fit:cover;flex-shrink:0;display:block;box-shadow:0 4px 12px -2px var(--accent-border);" />`;
+  }
+
   window.CAS_UI = {
+    renderBrandIcon,
     renderSegmentedThemeControl,
     renderMiniChromePreview,
     renderProfileCard,

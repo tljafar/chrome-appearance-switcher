@@ -116,7 +116,7 @@
 
     root.innerHTML = `
       <div class="flex items-center gap-3" style="margin-bottom:18px;">
-        <div class="brand-icon">${isDark ? ICONS.moon : ICONS.sun}</div>
+        ${UI.renderBrandIcon(isDark, 38, 11, true)}
         <div>
           <div style="font-size:16px;font-weight:700;">Welcome to Chrome Appearance v${state.bridge.extVersion}</div>
           <div style="font-size:12px;color:var(--text-3);">Zero-friction 3-step setup wizard</div>

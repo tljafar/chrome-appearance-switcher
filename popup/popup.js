@@ -270,7 +270,7 @@
       <div class="popup-inner">
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2">
-            <div class="brand-icon">${isDark ? ICONS.moon : ICONS.sun}</div>
+            ${UI.renderBrandIcon(isDark, 38, 11)}
             <div>
               <div style="font-size:14.5px;font-weight:700;line-height:1.2;">Chrome Appearance</div>
               <div class="flex items-center gap-1" style="margin-top:2px;">
