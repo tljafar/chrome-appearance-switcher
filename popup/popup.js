@@ -6,7 +6,14 @@
 
   let state = CAS.mergeState(null);
   let activeTab = "control"; // 'control' | 'profiles' | 'schedule' | 'windows' | 'settings'
+  let currentWindowId = null;
   const root = document.getElementById("popup-root");
+
+  try {
+    chrome.windows.getCurrent((win) => {
+      if (win && win.id) currentWindowId = win.id;
+    });
+  } catch (e) {}
 
   function render() {
     const isDark = state.theme === "dark";
@@ -287,6 +294,7 @@
               <span class="pulse-dot" style="background:${isDark ? "#818cf8" : "#f59e0b"};color:${isDark ? "#818cf8" : "#f59e0b"};"></span>
               ${isDark ? "Dark Mode" : "Light Mode"}
             </span>
+            <button class="btn btn-secondary" style="padding:5px;" data-action="open-sidepanel" title="Open Docked Side Panel">${ICONS.sidepanel}</button>
             <button class="btn btn-secondary" style="padding:5px;" data-action="goto-diag" title="Open System Diagnostics">${ICONS.activity}</button>
           </div>
         </div>
@@ -423,8 +431,15 @@
     } else if (act === "auto-install-bridge") {
       CAS.sendMessage({ action: "OPEN_PAGE", path: "wizard/wizard.html?autoInstall=true" });
     } else if (act === "open-sidepanel") {
-      await CAS.sendMessage({ action: "OPEN_SIDE_PANEL" });
-      window.close();
+      if (chrome.sidePanel && currentWindowId !== null) {
+        chrome.sidePanel
+          .open({ windowId: currentWindowId })
+          .then(() => window.close())
+          .catch((err) => CAS.showToast(err.message || "Could not open Side Panel", "rose"));
+      } else {
+        await CAS.sendMessage({ action: "OPEN_SIDE_PANEL" });
+        window.close();
+      }
     } else if (act === "open-chrome-settings") {
       CAS.sendMessage({ action: "OPEN_SETTINGS" });
     } else if (act === "open-shortcuts") {

@@ -531,19 +531,25 @@ function setupContextMenus() {
 }
 
 if (chrome.contextMenus) {
-  chrome.contextMenus.onClicked.addListener(async (info, tab) => {
-    await loadState();
-    if (info.menuItemId === "cas-toggle") {
-      await applyTheme(state.theme === "dark" ? "light" : "dark", "Context Menu");
-    } else if (info.menuItemId === "cas-nightowl") {
-      await applyProfile("nightowl", "Context Menu");
-    } else if (info.menuItemId === "cas-sidepanel") {
+  chrome.contextMenus.onClicked.addListener((info, tab) => {
+    // Must be called synchronously inside the user gesture before any await
+    if (info.menuItemId === "cas-sidepanel") {
       if (chrome.sidePanel && tab && tab.windowId) {
         chrome.sidePanel.open({ windowId: tab.windowId }).catch(() => {});
       }
-    } else if (info.menuItemId === "cas-diag") {
-      chrome.tabs.create({ url: chrome.runtime.getURL("diagnostics/diagnostics.html") });
+      return;
     }
+
+    (async () => {
+      await loadState();
+      if (info.menuItemId === "cas-toggle") {
+        await applyTheme(state.theme === "dark" ? "light" : "dark", "Context Menu");
+      } else if (info.menuItemId === "cas-nightowl") {
+        await applyProfile("nightowl", "Context Menu");
+      } else if (info.menuItemId === "cas-diag") {
+        chrome.tabs.create({ url: chrome.runtime.getURL("diagnostics/diagnostics.html") });
+      }
+    })();
   });
 }
 
